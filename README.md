@@ -13,7 +13,10 @@ An unofficial terminal dashboard for Bilkent STARS/SRS.
 
 ## Setup
 
-Requires Python 3.11+ and [uv](https://docs.astral.sh/uv/).
+Requires Python 3.11+ and [uv](https://docs.astral.sh/uv/). Runs on Linux,
+macOS and Windows.
+
+Linux and macOS:
 
 ```bash
 uv venv .venv-stars-cli
@@ -22,8 +25,17 @@ source .venv-stars-cli/bin/activate
 srs
 ```
 
+Windows (PowerShell; use Windows Terminal for full colors):
+
+```powershell
+uv venv .venv-stars-cli
+uv pip install --python .venv-stars-cli\Scripts\python.exe -e .
+.venv-stars-cli\Scripts\srs.exe
+```
+
 Use `srs --classic` for the original line-based login. If your terminal sets
-`NO_COLOR`, run `env -u NO_COLOR srs` to enable colors.
+`NO_COLOR`, unset it to enable colors: `env -u NO_COLOR srs` on Linux and
+macOS, `Remove-Item Env:NO_COLOR` before `srs` in PowerShell.
 
 **Controls:** `1`–`3` switch tabs, `Tab` changes focus, arrows navigate,
 `R` refreshes, and `Ctrl+Q` exits. Mouse selection and scrolling are supported.
@@ -38,7 +50,8 @@ images/     README screenshots
 ```
 
 ```bash
-.venv-stars-cli/bin/python -m unittest discover -s tests -v
+.venv-stars-cli/bin/python -m unittest discover -s tests -v                # Linux, macOS
+.venv-stars-cli\Scripts\python.exe -m unittest discover -s tests -v       # Windows
 ```
 
 Read-only, personal account access only. This project is not affiliated with
