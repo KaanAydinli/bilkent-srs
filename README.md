@@ -44,3 +44,7 @@ images/     README screenshots
 Read-only, personal account access only. This project is not affiliated with
 Bilkent University. Changes to SRS page layouts may require parser updates;
 local tests do not verify live authentication or every server response.
+
+## License
+
+Apache License 2.0. See [LICENSE](LICENSE).
