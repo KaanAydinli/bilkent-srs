@@ -1,0 +1,16 @@
+[package]
+name = "srs"
+version = "0.3.0"
+edition = "2024"
+description = "Unofficial terminal dashboard for Bilkent STARS/SRS"
+license = "Apache-2.0"
+
+[dependencies]
+anyhow = "1"
+ratatui = { version = "0.30", features = ["unstable-rendered-line-info"] }
+regex = "1"
+reqwest = { version = "0.12", default-features = false, features = ["blocking", "cookies", "gzip", "rustls-tls-native-roots"] }
+rpassword = "7"
+scraper = "0.23"
+unicode-width = "0.2"
+url = "2"

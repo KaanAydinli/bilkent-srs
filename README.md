@@ -1,57 +1,52 @@
 # STARS CLI
 
-An unofficial terminal dashboard for Bilkent STARS/SRS.
-
-![STARS login screen](images/login.png)
+An unofficial terminal dashboard for Bilkent STARS/SRS, written in Rust.
 
 ## Features
 
 - Browserless password and SMS login with masked inputs.
 - Profile sidebar, current courses, weekly timetable, and scheduled exams.
-- Dark theme, mouse and keyboard navigation, and responsive tables.
+- Keyboard and mouse navigation with responsive tables.
 - In-memory sessions; no saved credentials, cookies, or academic records.
 
-## Setup
+## Install
 
-Requires Python 3.11+ and [uv](https://docs.astral.sh/uv/). Runs on Linux,
-macOS and Windows.
-
-Linux and macOS:
+Works on Linux, macOS, and Windows. Needs [Rust](https://rustup.rs).
 
 ```bash
-uv venv .venv-stars-cli
-uv pip install --python .venv-stars-cli/bin/python -e .
-source .venv-stars-cli/bin/activate
-srs
+cargo install --path .    # puts `srs` in ~/.cargo/bin
 ```
 
-Windows (PowerShell; use Windows Terminal for full colors):
+Use a terminal with Unicode support (any Linux terminal, macOS Terminal or iTerm2, Windows Terminal).
 
-```powershell
-uv venv .venv-stars-cli
-uv pip install --python .venv-stars-cli\Scripts\python.exe -e .
-.venv-stars-cli\Scripts\srs.exe
-```
-
-Use `srs --classic` for the original line-based login. If your terminal sets
-`NO_COLOR`, unset it to enable colors: `env -u NO_COLOR srs` on Linux and
-macOS, `Remove-Item Env:NO_COLOR` before `srs` in PowerShell.
-
-**Controls:** `1`–`3` switch tabs, `Tab` changes focus, arrows navigate,
-`R` refreshes, and `Ctrl+Q` exits. Mouse selection and scrolling are supported.
-Logout clears the local session.
-
-## Development
-
-```text
-src/        Application code
-tests/     Offline tests with fabricated data
-images/     README screenshots
-```
+## Use
 
 ```bash
-.venv-stars-cli/bin/python -m unittest discover -s tests -v                # Linux, macOS
-.venv-stars-cli\Scripts\python.exe -m unittest discover -s tests -v       # Windows
+srs              # open the terminal dashboard
+srs --classic    # line-based login flow
+srs --help       # show usage
+```
+
+| Screen    | Keys |
+| --------- | ---- |
+| Login     | `Tab`/`↑↓` move · `Enter` sign in / verify · `Ctrl+R` fresh login · `Esc` quit |
+| Dashboard | `1`–`3` switch tab · `Tab` switch focus · `↑↓←→`/`hjkl` move · `r` refresh · `l` logout · `q` quit |
+
+Mouse selection and scrolling are supported. Logout clears the in-memory session.
+
+## Code
+
+| File | Role |
+| ---- | ---- |
+| `src/main.rs`         | argument handling, terminal setup |
+| `src/client.rs`       | HTTP client, redirect/host checks, HTML parsers, `--classic` mode |
+| `src/presentation.rs` | schedule cleanup, column sizing, cell wrapping |
+| `src/ui.rs`           | login screen and dashboard (ratatui) |
+
+Run offline tests:
+
+```bash
+cargo test
 ```
 
 Read-only, personal account access only. This project is not affiliated with
